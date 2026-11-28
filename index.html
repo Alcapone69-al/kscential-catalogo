@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KSCENTIAL — Catálogo</title>
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: minimalista, sofisticado, silencioso — como o próprio logótipo
+   IDEA: um expositor de galeria: produtos em pedestais brancos, etiquetas pequenas e espaçadas
+   PICTURE: o logótipo circular original em grande sobre preto; produtos em tons de cinza
+   COLOUR and TYPE: só preto, branco e cinzas neutros; Montserrat, rótulos em maiúsculas com o espaçamento largo do wordmark
+   LAYOUT: hero preto centrado no círculo, barra fixa, grelha arejada, carrinho lateral, rodapé preto com o logótipo */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b0b0b);--panel:light-dark(#ffffff,#141414);--well:light-dark(#f3f3f2,#1c1c1c);
+--ink:light-dark(#0a0a0a,#f5f5f5);--soft:light-dark(#6b6b6b,#a3a3a3);--line:light-dark(#e6e6e4,#2a2a2a);
+--solid:light-dark(#000000,#ffffff);--onsolid:light-dark(#ffffff,#000000);
+--track:.32em;--r:2px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Montserrat,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto}
+.label{font-size:13px;font-weight:500;letter-spacing:var(--track);text-transform:uppercase}
+.logo{display:block;aspect-ratio:1/1;object-fit:contain;flex:0 0 auto;border-radius:50%}
+/* Hero */
+.hero{background:#000;color:#fff;text-align:center;padding:clamp(40px,7vw,88px) max(5vw,16px)}
+.hero .logo{width:clamp(180px,26vw,280px);height:auto;margin:0 auto}
+.hero h1{font-size:clamp(22px,3vw,30px);font-weight:300;letter-spacing:.06em;margin:clamp(28px,4vw,40px) auto 12px;max-width:34ch}
+.hero p{margin:0 auto;color:#bdbdbd;max-width:46ch;font-weight:300}
+.cats{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 34px;margin-top:34px}
+.cats button{background:none;border:0;border-bottom:1px solid #555;color:#fff;padding:10px 0;min-height:44px}
+.cats button:hover{border-color:#fff}
+/* Barra */
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.bar .logo{width:44px;height:44px;border:1px solid var(--line)}
+.tabs{display:flex;gap:24px;overflow-x:auto;scrollbar-width:none;flex:1 1 360px}
+.tabs button{flex:none;min-height:44px;background:none;border:0;border-bottom:1px solid transparent;padding:0;color:var(--soft)}
+.tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.tools{display:flex;gap:10px;flex:1 1 300px}
+.tools input,.tools select{min-height:44px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);color:var(--ink);font:16px Montserrat,sans-serif;padding:0 12px}
+.tools input{flex:1}
+.cartBtn{min-height:44px;padding:0 18px;border:1px solid var(--solid);border-radius:var(--r);background:var(--solid);color:var(--onsolid);display:flex;gap:10px;align-items:center}
+.cartBtn b{font-weight:500}
+/* Grelha */
+main{padding:clamp(32px,5vw,64px) max(5vw,16px) 72px}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:28px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.head h2{font-size:clamp(24px,3vw,32px);font-weight:300}
+.head small{color:var(--soft);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:40px 24px}
+.card{display:flex;flex-direction:column}
+.art{background:var(--well);aspect-ratio:4/5;display:grid;place-items:center;position:relative;border:0;padding:0;width:100%;border-radius:var(--r);transition:background .3s}
+.art:hover{background:light-dark(#ebebea,#232323)}
+.art svg{width:64%;height:64%}
+.tag{position:absolute;top:12px;left:12px;background:var(--solid);color:var(--onsolid);font-size:11px;padding:5px 10px}
+.info{padding-top:14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.info .label{font-size:11px;color:var(--soft)}
+.info h3{font-size:18px;font-weight:500}
+.info p{margin:0;font-size:14px;color:var(--soft);flex:1}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
+.price{font-weight:500;white-space:nowrap}
+.add{min-height:44px;padding:0 16px;border:1px solid var(--solid);border-radius:var(--r);background:transparent;color:var(--ink);font-size:14px}
+.add:hover,.add.dark{background:var(--solid);color:var(--onsolid)}
+.empty{text-align:center;padding:56px 16px;color:var(--soft)}
+.note{font-size:13px;color:var(--soft);margin-top:40px}
+/* Faixa de serviço */
+.service{border-top:1px solid var(--line);padding:clamp(32px,5vw,56px) max(5vw,16px)}
+.service .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px}
+.service h3{font-size:13px;margin-bottom:8px}
+.service p{margin:0;color:var(--soft);font-size:15px}
+/* Rodapé */
+footer{background:#000;color:#bdbdbd;padding:48px max(5vw,16px)}
+footer .wrap{display:grid;grid-template-columns:auto repeat(auto-fit,minmax(min(100%,200px),1fr));gap:32px;align-items:start}
+footer .logo{width:96px;height:96px}
+footer h3{color:#fff;font-size:12px;margin-bottom:10px}
+footer p{margin:0;font-size:15px;font-weight:300}
+footer a{color:#fff}
+footer .copy{grid-column:1/-1;border-top:1px solid #262626;padding-top:20px;font-size:13px;color:#8a8a8a}
+/* Carrinho */
+.veil{position:fixed;inset:0;background:#000a;z-index:20;display:none}.veil.on{display:block}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:var(--bg);z-index:21;transform:translateX(100%);transition:transform .35s;display:flex;flex-direction:column;border-left:1px solid var(--line)}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line)}
+.x{width:44px;height:44px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);font-size:20px;font-weight:300}
+.items{flex:1;overflow-y:auto;padding:8px 24px}
+.it{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.mini{background:var(--well);width:60px;height:72px;display:grid;place-items:center;border-radius:var(--r)}.mini svg{width:46px;height:46px}
+.it b{display:block;font-weight:500;line-height:1.3;font-size:15px}.it small{color:var(--soft);white-space:nowrap}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:var(--r)}
+.qty button{width:38px;height:38px;border:0;background:none;font-size:18px}
+.qty span{min-width:24px;text-align:center;font-size:15px}
+.df{padding:20px 24px;border-top:1px solid var(--line);display:grid;gap:8px}
+.df label{font-size:11px;color:var(--soft)}
+.df input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);color:var(--ink);font:16px Montserrat,sans-serif;padding:0 12px;margin-bottom:6px}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding:6px 0 10px;font-size:18px}.tot b{font-weight:500;white-space:nowrap}
+.wa{display:flex;justify-content:center;align-items:center;min-height:52px;background:var(--solid);color:var(--onsolid);text-decoration:none;border-radius:var(--r)}
+.wa[aria-disabled=true]{opacity:.35;pointer-events:none}
+/* Ficha do produto */
+.modal{position:fixed;inset:0;z-index:22;display:none;place-items:center;padding:16px}.modal.on{display:grid}
+.box{background:var(--bg);width:min(820px,100%);max-height:92vh;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);position:relative;border-radius:var(--r)}
+.box .art{aspect-ratio:auto;min-height:340px;border-radius:0}
+.box .x{position:absolute;top:12px;right:12px;z-index:1}
+.bd{padding:36px 28px;display:flex;flex-direction:column;gap:12px}
+.bd h2{font-size:28px;font-weight:300}
+.bd p{margin:0;color:var(--soft)}
+.bd ul{margin:6px 0 0;padding:16px 0 0;list-style:none;border-top:1px solid var(--line);font-size:14px;color:var(--soft);display:grid;gap:6px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;background:var(--solid);color:var(--onsolid);padding:12px 22px;z-index:30;transition:.3s;font-size:12px;white-space:nowrap}
+.toast.on{transform:translate(-50%,0);opacity:1}
+@media(max-width:760px){.box{grid-template-columns:1fr}.box .art{min-height:260px}footer .wrap{grid-template-columns:1fr}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}.info h3{font-size:16px}.row{flex-direction:column;align-items:stretch}.bar .logo{display:none}.tabs{gap:18px}.tools{flex-wrap:wrap}.tools input{flex:1 1 100%}.tools select,.cartBtn{flex:1;justify-content:center}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <img class="logo" src="logo.png" alt="KSCENTIAL" width="280" height="280">
+  <h1>Fragrâncias, make‑up e skincare</h1>
+  <p>Escolha, junte ao carrinho e envie o seu pedido directamente pelo WhatsApp.</p>
+  <nav class="cats label" id="heroCats" aria-label="Categorias"></nav>
+</header>
+
+<div class="bar" id="catalogo">
+  <div class="wrap">
+    <img class="logo" src="logo.png" alt="KSCENTIAL" width="44" height="44">
+    <div class="tabs label" id="tabs" role="toolbar" aria-label="Categorias"></div>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Pesquisar" aria-label="Pesquisar produto">
+      <select id="sort" aria-label="Ordenar"><option value="">Destaques</option><option value="asc">Preço ↑</option><option value="desc">Preço ↓</option></select>
+      <button class="cartBtn label" id="openCart" aria-label="Abrir carrinho">Saco <b id="count">0</b></button>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <div class="head"><h2 id="title">Todos os produtos</h2><small id="n"></small></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>Nenhum produto encontrado.</div>
+    <p class="note">Produtos, preços e contactos de exemplo, para substituir pelos da loja.</p>
+  </div>
+</main>
+
+<section class="service">
+  <div class="wrap">
+    <div><h3 class="label">Encomendas</h3><p>Pedido enviado pelo WhatsApp, confirmado pela equipa da loja.</p></div>
+    <div><h3 class="label">Entregas</h3><p>Maputo e Matola em 24–48 h. Envio para outras províncias.</p></div>
+    <div><h3 class="label">Pagamento</h3><p>M-Pesa, e-Mola, transferência ou na entrega.</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img class="logo" src="logo.png" alt="KSCENTIAL" width="96" height="96">
+    <div><h3 class="label">Contactos</h3><p>WhatsApp: +258 84 000 0000<br>Maputo, Moçambique</p></div>
+    <div><h3 class="label">Horário</h3><p>Segunda a sábado, 9h – 18h<br>Encomendas online todos os dias</p></div>
+    <div><h3 class="label">Instagram</h3><p><a href="https://www.instagram.com/" rel="noopener">@kscential</a></p></div>
+    <p class="copy">© 2026 KSCENTIAL</p>
+  </div>
+</footer>
+
+<div class="veil" id="veil"></div>
+<aside class="drawer" id="drawer" aria-label="Saco de compras">
+  <div class="dh"><h2 class="label">O seu pedido</h2><button class="x" id="closeCart" aria-label="Fechar">×</button></div>
+  <div class="items" id="items"></div>
+  <div class="df">
+    <label class="label" for="nome">Nome</label><input id="nome" autocomplete="name" placeholder="O seu nome">
+    <label class="label" for="zona">Zona de entrega</label><input id="zona" placeholder="Bairro, cidade">
+    <div class="tot"><span class="label" style="font-size:12px">Total</span><b id="total">0 MT</b></div>
+    <a class="wa label" id="wa" href="#" target="_blank" rel="noopener">Encomendar pelo WhatsApp</a>
+  </div>
+</aside>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="box" id="box"></div></div>
+<div class="toast label" id="toast"></div>
+
+<script>
+{
+const WA='258840000000';
+const CATS=['Todos','Fragrâncias','Make-up','Skincare'];
+// Tons de cinza apenas: a = corpo, b = tampa/detalhe
+const P=[
+{id:'f1',c:'Fragrâncias',n:'Noir Absolu',s:'Eau de parfum · 100 ml',d:'Âmbar, baunilha e madeira de oud. Intenso e duradouro.',p:3500,k:'perf',a:'#1a1a1a',b:'#bdbdbd',t:'Mais vendido'},
+{id:'f2',c:'Fragrâncias',n:'Blanc Rose',s:'Eau de parfum · 80 ml',d:'Rosa, almíscar branco e pera. Elegante e luminoso.',p:4200,k:'perf',a:'#e9e9e7',b:'#2a2a2a'},
+{id:'f3',c:'Fragrâncias',n:'Bois de Santal',s:'Eau de parfum · 50 ml',d:'Sândalo cremoso, cardamomo e cedro. Unissexo.',p:2900,k:'perf2',a:'#8c8c8a',b:'#111111'},
+{id:'f4',c:'Fragrâncias',n:'Eau Fraîche',s:'Eau de toilette · 100 ml',d:'Cítrico e fresco: bergamota, neroli e chá branco.',p:2300,k:'perf2',a:'#d6d6d4',b:'#6b6b6b',t:'Novo'},
+{id:'f5',c:'Fragrâncias',n:'Brume Douce',s:'Body mist · 250 ml',d:'Bruma corporal leve, para reaplicar ao longo do dia.',p:950,k:'mist',a:'#f1f1ef',b:'#1a1a1a'},
+{id:'m1',c:'Make-up',n:'Batom Matte',s:'Batom · longa duração · 8 tons',d:'Cor intensa com acabamento matte que não seca os lábios.',p:650,k:'lip',a:'#3a3a3a',b:'#0d0d0d',t:'Mais vendido'},
+{id:'m2',c:'Make-up',n:'Batom Satin',s:'Batom cremoso · 6 tons',d:'Conforto e brilho suave, com manteiga de karité.',p:600,k:'lip',a:'#8c8c8a',b:'#e9e9e7'},
+{id:'m3',c:'Make-up',n:'Base Seconde Peau',s:'Base líquida · 30 ml · 12 tons',d:'Cobertura média a alta e acabamento natural.',p:1400,k:'found',a:'#a6a6a4',b:'#111111'},
+{id:'m4',c:'Make-up',n:'Paleta Neutre',s:'Paleta de sombras · 12 cores',d:'Tons neutros mates e cintilantes, do claro ao profundo.',p:1250,k:'pal',a:'#111111',b:'#d6d6d4',t:'Novo'},
+{id:'m5',c:'Make-up',n:'Máscara Volume',s:'Máscara de pestanas',d:'Volume e curvatura sem grumos. Preto intenso.',p:750,k:'masc',a:'#111111',b:'#bdbdbd'},
+{id:'m6',c:'Make-up',n:'Gloss Cristal',s:'Gloss labial',d:'Brilho espelhado com efeito volumizador suave.',p:450,k:'gloss',a:'#d6d6d4',b:'#111111'},
+{id:'s1',c:'Skincare',n:'Sérum Vitamina C',s:'Sérum · 30 ml',d:'Ilumina, uniformiza o tom e ajuda a reduzir manchas.',p:1600,k:'drop',a:'#cfcfcd',b:'#111111',t:'Mais vendido'},
+{id:'s2',c:'Skincare',n:'Sérum Niacinamida 10%',s:'Sérum · 30 ml',d:'Reduz poros e oleosidade. Pele mista a oleosa.',p:1450,k:'drop',a:'#f1f1ef',b:'#2a2a2a'},
+{id:'s3',c:'Skincare',n:'Crème Hydratant',s:'Hidratante · 50 ml',d:'Hidratação profunda com manteiga de karité.',p:1100,k:'jar',a:'#f7f7f5',b:'#111111'},
+{id:'s4',c:'Skincare',n:'Gel Nettoyant',s:'Limpeza · 150 ml',d:'Limpa sem repuxar. Uso diário, manhã e noite.',p:850,k:'tube',a:'#e3e3e1',b:'#1a1a1a'},
+{id:'s5',c:'Skincare',n:'Protector Solar FPS 50',s:'Protecção solar · 50 ml',d:'Toque seco, sem efeito branco. Todas as manhãs.',p:1350,k:'tube',a:'#ffffff',b:'#6b6b6b',t:'Novo'}
+];
+const $=s=>document.querySelector(s);
+const mt=v=>String(v).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' MT';
+const sh=(x,y,w)=>`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="4" fill="#000" opacity=".12"/>`;
+const hl=(x,y,h)=>`<rect x="${x}" y="${y}" width="4" height="${h}" fill="#fff" opacity=".35"/>`;
+const st='stroke="#00000022" stroke-width="1"';
+function art(o){
+  const a=o.a,b=o.b;let g='';
+  switch(o.k){
+    case'perf':g=sh(60,110,32)+`<rect x="32" y="50" width="56" height="60" rx="3" fill="${a}" ${st}/>${hl(38,56,48)}<rect x="52" y="40" width="16" height="11" fill="${b}"/><rect x="46" y="20" width="28" height="21" rx="1" fill="${b}"/><rect x="44" y="76" width="32" height="10" fill="${b}" opacity=".35"/>`;break;
+    case'perf2':g=sh(60,110,26)+`<circle cx="60" cy="80" r="30" fill="${a}" ${st}/>${hl(40,66,26)}<rect x="53" y="40" width="14" height="12" fill="${b}"/><rect x="48" y="22" width="24" height="19" fill="${b}"/>`;break;
+    case'mist':g=sh(60,110,20)+`<rect x="44" y="34" width="32" height="76" rx="2" fill="${a}" ${st}/>${hl(48,40,62)}<rect x="49" y="20" width="22" height="15" fill="${b}"/><rect x="48" y="64" width="24" height="16" fill="${b}" opacity=".3"/>`;break;
+    case'lip':g=sh(60,110,18)+`<rect x="46" y="62" width="28" height="48" fill="${b}" ${st}/>${hl(49,62,46)}<rect x="48" y="46" width="24" height="17" fill="#9a9a98"/><path d="M51 46V24Q60 12 69 30V46Z" fill="${a}"/>`;break;
+    case'gloss':g=sh(60,110,13)+`<rect x="51" y="48" width="18" height="62" rx="2" fill="${a}" ${st}/>${hl(54,52,52)}<rect x="49" y="16" width="22" height="33" fill="${b}"/>`;break;
+    case'found':g=sh(60,110,24)+`<rect x="38" y="44" width="44" height="66" rx="3" fill="${a}" ${st}/>${hl(43,50,52)}<rect x="51" y="26" width="18" height="19" fill="${b}"/><rect x="46" y="74" width="28" height="10" fill="${b}" opacity=".3"/>`;break;
+    case'pal':g=sh(60,102,44)+`<rect x="14" y="42" width="92" height="58" rx="2" fill="${a}"/>`+['#f3f3f1','#d6d6d4','#bdbdbd','#9a9a98','#7a7a78','#5a5a58','#3a3a38','#e6e6e4'].map((c,i)=>`<rect x="${22+(i%4)*20}" y="${50+Math.floor(i/4)*24}" width="16" height="18" fill="${c}"/>`).join('');break;
+    case'masc':g=sh(60,112,13)+`<rect x="51" y="56" width="18" height="56" fill="${a}" ${st}/>${hl(54,58,50)}<rect x="53" y="14" width="14" height="43" fill="${b}"/>`;break;
+    case'drop':g=sh(60,110,20)+`<rect x="42" y="56" width="36" height="54" rx="2" fill="${a}" ${st}/>${hl(46,62,42)}<rect x="49" y="40" width="22" height="17" fill="${b}"/><rect x="53" y="16" width="14" height="25" rx="7" fill="${b}"/><rect x="47" y="76" width="26" height="14" fill="${b}" opacity=".25"/>`;break;
+    case'jar':g=sh(60,106,38)+`<rect x="26" y="66" width="68" height="40" rx="3" fill="${a}" ${st}/><rect x="22" y="52" width="76" height="16" rx="1" fill="${b}"/>${hl(32,72,26)}<rect x="44" y="80" width="32" height="10" fill="${b}" opacity=".25"/>`;break;
+    case'tube':g=sh(60,112,22)+`<path d="M40 16H80L75 92H45Z" fill="${a}" ${st}/><rect x="44" y="92" width="32" height="20" fill="${b}"/>${hl(46,22,60)}<rect x="50" y="42" width="20" height="20" fill="${b}" opacity=".25"/>`;break;
+  }
+  return `<svg viewBox="0 0 120 120" aria-hidden="true">${g}</svg>`;
+}
+let cat='Todos',q='',sort='',cart={};
+try{cart=JSON.parse(localStorage.getItem('ks-cart')||'{}')||{}}catch(e){cart={}}
+const save=()=>{try{localStorage.setItem('ks-cart',JSON.stringify(cart))}catch(e){}};
+const byId=id=>P.find(p=>p.id===id);
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+$('#tabs').innerHTML=CATS.map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
+$('#heroCats').innerHTML=CATS.slice(1).map(c=>`<button type="button" data-c="${c}">${c}</button>`).join('');
+function render(){
+  let list=P.filter(p=>(cat==='Todos'||p.c===cat)&&(!q||norm(p.n+' '+p.s+' '+p.d+' '+p.c).includes(norm(q))));
+  if(sort)list=[...list].sort((x,y)=>sort==='asc'?x.p-y.p:y.p-x.p);
+  $('#title').textContent=cat==='Todos'?'Todos os produtos':cat;
+  $('#n').textContent=list.length+(list.length===1?' produto':' produtos');
+  $('#empty').hidden=list.length>0;
+  $('#grid').innerHTML=list.map(p=>`<article class="card">
+    <button class="art" data-open="${p.id}" aria-label="Ver ${p.n}">${art(p)}${p.t?`<span class="tag label">${p.t}</span>`:''}</button>
+    <div class="info"><span class="label">${p.c}</span><h3>${p.n}</h3><p>${p.s}</p>
+    <div class="row"><span class="price">${mt(p.p)}</span><button class="add" data-add="${p.id}">Adicionar</button></div></div></article>`).join('');
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cat));
+}
+function renderCart(){
+  const ids=Object.keys(cart).filter(id=>byId(id)&&cart[id]>0);
+  const count=ids.reduce((s,id)=>s+cart[id],0),total=ids.reduce((s,id)=>s+cart[id]*byId(id).p,0);
+  $('#count').textContent=count;$('#total').textContent=mt(total);
+  $('#items').innerHTML=ids.length?ids.map(id=>{const p=byId(id);return `<div class="it"><div class="mini">${art(p)}</div>
+    <div><b>${p.n}</b><small>${mt(p.p)}</small></div>
+    <div class="qty"><button data-dec="${id}" aria-label="Menos">−</button><span>${cart[id]}</span><button data-inc="${id}" aria-label="Mais">+</button></div></div>`}).join(''):'<div class="empty">O seu saco está vazio.</div>';
+  const nome=$('#nome').value.trim(),zona=$('#zona').value.trim();
+  const msg=['Olá KSCENTIAL! Gostaria de encomendar:',...ids.map(id=>`• ${cart[id]}× ${byId(id).n} — ${mt(cart[id]*byId(id).p)}`),'',`Total: ${mt(total)}`,nome?`Nome: ${nome}`:'',zona?`Entrega: ${zona}`:''].filter((l,i,a)=>l||a[i-1]).join('\n');
+  const wa=$('#wa');wa.href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;wa.setAttribute('aria-disabled',ids.length?'false':'true');
+  save();
+}
+let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1600)}
+function add(id,n=1){cart[id]=(cart[id]||0)+n;renderCart();toast('Adicionado ao saco')}
+function openCart(on){$('#drawer').classList.toggle('on',on);$('#veil').classList.toggle('on',on||$('#modal').classList.contains('on'))}
+function openModal(id){
+  const p=byId(id);let n=1;
+  $('#box').innerHTML=`<button class="x" data-close aria-label="Fechar">×</button><div class="art">${art(p)}${p.t?`<span class="tag label">${p.t}</span>`:''}</div>
+  <div class="bd"><span class="label" style="font-size:11px;color:var(--soft)">${p.c}</span><h2 id="mTitle">${p.n}</h2><span>${p.s}</span><p>${p.d}</p>
+  <span class="price" style="font-size:22px">${mt(p.p)}</span>
+  <div class="row" style="flex-direction:row"><div class="qty"><button data-m="-1" aria-label="Menos">−</button><span id="mq">1</span><button data-m="1" aria-label="Mais">+</button></div>
+  <button class="add dark" id="madd" style="flex:1">Adicionar ao saco</button></div>
+  <ul><li>Pagamento por M-Pesa, e-Mola ou na entrega</li><li>Entrega em 24–48 h em Maputo e Matola</li></ul></div>`;
+  $('#box').onclick=e=>{const m=e.target.closest('[data-m]');if(m){n=Math.max(1,n+ +m.dataset.m);$('#mq').textContent=n}
+    if(e.target.closest('#madd')){add(id,n);closeModal()}if(e.target.closest('[data-close]'))closeModal()};
+  $('#modal').classList.add('on');$('#veil').classList.add('on');$('#madd').focus();
+}
+function closeModal(){$('#modal').classList.remove('on');$('#veil').classList.toggle('on',$('#drawer').classList.contains('on'))}
+$('#tabs').onclick=e=>{const b=e.target.closest('[data-c]');if(b){cat=b.dataset.c;render()}};
+$('#heroCats').onclick=e=>{const b=e.target.closest('[data-c]');if(b){cat=b.dataset.c;render();$('#catalogo').scrollIntoView({behavior:'smooth'})}};
+$('#q').oninput=e=>{q=e.target.value;render()};
+$('#sort').onchange=e=>{sort=e.target.value;render()};
+$('#grid').onclick=e=>{const a=e.target.closest('[data-add]'),o=e.target.closest('[data-open]');if(a)add(a.dataset.add);if(o)openModal(o.dataset.open)};
+$('#items').onclick=e=>{const i=e.target.closest('[data-inc]'),d=e.target.closest('[data-dec]');
+  if(i)cart[i.dataset.inc]++;if(d){cart[d.dataset.dec]--;if(cart[d.dataset.dec]<=0)delete cart[d.dataset.dec]}if(i||d)renderCart()};
+$('#openCart').onclick=()=>openCart(true);$('#closeCart').onclick=()=>openCart(false);
+$('#veil').onclick=()=>{openCart(false);closeModal()};
+$('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
+$('#nome').oninput=renderCart;$('#zona').oninput=renderCart;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();openCart(false)}});
+render();renderCart();
+}
+</script>
+</body>
+</html>
